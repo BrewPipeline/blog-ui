@@ -222,7 +222,7 @@ impl RequestableItem<Tokened<BlockAuthorIdParams>> for API<()> {
             url = crate::API_URL,
             state = if block { "block" } else { "unblock" }
         );
-        Ok(Request::get(url.as_str())
+        Ok(Request::patch(url.as_str())
             .header("Token", token.as_str())
             .build()?)
     }
