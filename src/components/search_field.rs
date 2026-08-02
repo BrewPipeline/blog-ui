@@ -49,6 +49,12 @@ impl SearchMode {
             .flatten()
     }
     pub fn encode_new_query_and_route(&self, query: String) -> Route {
+        if query.is_empty() {
+            return match self {
+                Self::Authors { query: _ } => Route::AuthorsSearchRoot,
+                Self::Posts { query: _ } => Route::PostsSearchRoot,
+            };
+        }
         let query = urlencoding::encode(query.as_str()).into_owned();
         match self {
             Self::Authors { query: _ } => Route::AuthorsSearch { query },
