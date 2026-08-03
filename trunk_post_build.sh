@@ -46,7 +46,7 @@ EOF
 BEACON='<script defer src='\''https://beacon.tikitko.dev/script.min.js'\'' data-cf-beacon='\''{"token": "2d2ff34379204b78885fab3983f265c3"}'\''></script>'
 
 STORAGE="https://storage.tikitko.dev"
-PRECONNECT="<link rel=\"preconnect\" href=\"$STORAGE\">"
+PRECONNECT="<link rel=\"preconnect\" href=\"$STORAGE\"><link rel=\"preconnect\" href=\"$STORAGE\" crossorigin=\"anonymous\">"
 BOOTSTRAP_CSS="<link rel=\"stylesheet\" href=\"$STORAGE/bootstrap-5.3.8-dist/css/bootstrap.min.css\" integrity=\"sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB\" crossorigin=\"anonymous\">"
 BOOTSTRAP_ICONS="<link rel=\"stylesheet\" href=\"$STORAGE/bootstrap-icons-1.13.1/bootstrap-icons.min.css\">"
 BOOTSTRAP_JS="<script src=\"$STORAGE/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js\" integrity=\"sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI\" crossorigin=\"anonymous\"></script>"
