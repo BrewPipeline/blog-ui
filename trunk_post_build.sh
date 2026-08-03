@@ -59,12 +59,12 @@ awk -v lang="$LANG_CODE" -v tikitko="$TIKITKO" -v beacon="$BEACON" \
     sub(/<html /, "<html lang=\"" lang "\" ")
     sub(/<meta property="?og:locale"?>/, "<meta property=\"og:locale\" content=\"" lang "\">")
     if (tikitko == "1") {
-        sub(/<link[^>]*preconnect[^>]*cdn\.jsdelivr\.net[^>]*>/, preconnect)
         sub(/<link[^>]*bootstrap@5\.3\.8[^>]*>/, bootstrap_css)
         sub(/<link[^>]*bootstrap-icons@1\.13\.1[^>]*>/, bootstrap_icons)
         sub(/<link[^>]*fonts\.googleapis\.com\/css2[^>]*>/, font_css)
-        gsub(/<link[^>]*preconnect[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>/, "")
         sub(/<script[^>]*bootstrap\.bundle\.min\.js[^>]*><\/script>/, bootstrap_js)
+        sub(/<link[^>]*cdn\.jsdelivr\.net[^>]*>/, preconnect)
+        gsub(/<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>/, "")
         sub(/<\/body>/, beacon "</body>")
     }
     print
