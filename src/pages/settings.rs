@@ -252,7 +252,7 @@ pub fn settings() -> Html {
 
     #[cfg(feature = "telegram")]
     let telegram_button = html! {
-        <TelegramButton onauth="document.getElementById('settingsPage').dispatchEvent(new CustomEvent('telegram.reauth.data', {detail: JSON.stringify(user)}))" />
+        <TelegramButton active=true onauth="document.getElementById('settingsPage').dispatchEvent(new CustomEvent('telegram.reauth.data', {detail: JSON.stringify(user)}))" />
     };
     #[cfg(not(feature = "telegram"))]
     let telegram_button = html! {

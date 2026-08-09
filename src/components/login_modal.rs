@@ -33,6 +33,9 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
 
     let close_node_ref = use_node_ref();
 
+    #[cfg(feature = "telegram")]
+    let telegram_active = use_state_eq(|| false);
+
     #[cfg(feature = "client")]
     {
         let logged_user_context = logged_user_context.clone();
@@ -227,9 +230,13 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
     {
         let logged_user_context = logged_user_context.clone();
         let modal_node_ref = modal_node_ref.clone();
+        let telegram_active = telegram_active.clone();
         use_effect_with((), move |_| {
             let modal_element = modal_node_ref.cast::<HtmlElement>().unwrap();
 
+            let show_listener = EventListener::new(&modal_element, "show.bs.modal", move |_| {
+                telegram_active.set(true);
+            });
             let data_listener = {
                 let logged_user_context = logged_user_context.clone();
                 EventListener::new(&modal_element, "telegram.auth.data", move |e| {
@@ -250,7 +257,10 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
                     }
                 })
             };
-            move || drop(data_listener)
+            move || {
+                drop(show_listener);
+                drop(data_listener);
+            }
         });
     }
 
@@ -311,10 +321,13 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
     let telegram_html = html! {
         <div class="telegramAuth mb-4">
             <div class="telegramAuthContainer">
-                <TelegramButton onauth={ format!(
-                    "document.getElementById('{modal_id}').dispatchEvent(new CustomEvent('telegram.auth.data', {{detail: JSON.stringify(user)}}))",
-                    modal_id = id
-                ) } />
+                <TelegramButton
+                    active={ *telegram_active }
+                    onauth={ format!(
+                        "document.getElementById('{modal_id}').dispatchEvent(new CustomEvent('telegram.auth.data', {{detail: JSON.stringify(user)}}))",
+                        modal_id = id
+                    ) }
+                />
             </div>
         </div>
     };
