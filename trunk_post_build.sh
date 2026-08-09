@@ -46,7 +46,7 @@ EOF
 BEACON='<script defer src='\''https://beacon.tikitko.dev/script.min.js'\'' data-cf-beacon='\''{"token": "2d2ff34379204b78885fab3983f265c3"}'\''></script>'
 
 STORAGE="https://storage.tikitko.dev"
-PRECONNECT="<link rel=\"preconnect\" href=\"$STORAGE\"><link rel=\"preconnect\" href=\"$STORAGE\" crossorigin=\"anonymous\">"
+PRECONNECT="<link rel=\"preconnect\" href=\"$STORAGE\"><link rel=\"preconnect\" href=\"$STORAGE\" crossorigin=\"anonymous\"><link rel=\"preconnect\" href=\"https://beacon.tikitko.dev\">"
 FONT_CSS="<link rel=\"stylesheet\" href=\"$STORAGE/exo2/font.css\">"
 
 awk -v lang="$LANG_CODE" -v tikitko="$TIKITKO" -v beacon="$BEACON" \
