@@ -32,6 +32,10 @@ Blog UI built with [Yew](https://yew.rs/) and WebAssembly, styled with Bootstrap
   ```bash
   cargo install trunk
   ```
+- Node 18+ to build the vendored assets, which Trunk then picks up
+  ```bash
+  npm install && npm run build
+  ```
 
 ### Environment variables
 
@@ -72,6 +76,30 @@ Unit tests can be executed with:
 ```bash
 cargo test
 ```
+
+### Vendored assets
+
+Everything Trunk serves lives in [`assets/`](assets): hand-written files at the
+top (`index.css`, `favicon.ico`, `logo.svg`, the PWA icons), machine-written ones
+in `assets/generated/`, which is gitignored as a whole.
+
+Bootstrap and the icons are not pulled from a CDN — they are built from
+[`src-assets/`](src-assets), which is committed. So `assets/generated/` has to be
+produced before Trunk runs: on a fresh checkout, and again after touching
+anything in `src-assets/` or bumping a version in `package.json`.
+
+```bash
+npm install && npm run build
+```
+
+| Output | Source | Contents |
+|--------|--------|----------|
+| `assets/generated/bootstrap.css` | [`src-assets/bootstrap.scss`](src-assets/bootstrap.scss) | only the Bootstrap components the UI uses |
+| `assets/generated/bootstrap.js` | [`src-assets/bootstrap.entry.js`](src-assets/bootstrap.entry.js) | Modal, Dropdown and Collapse only |
+| `assets/generated/icons.css` | [`src-assets/icons.mjs`](src-assets/icons.mjs) | the `bi-*` icons referenced in `src/`, as masked SVG data URIs instead of the icon font |
+
+Rerun the build after adding a component, a `bi-*` class, or bumping a version
+in `package.json` — otherwise the new class silently has no styles.
 
 ## Related projects
 

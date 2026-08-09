@@ -22,9 +22,6 @@
     <meta property=og:image:height>
     <meta property=og:site_name>
 
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2&display=swap" rel="stylesheet">
@@ -33,16 +30,18 @@
 
     <style>.no-transitions * { transition: none !important; }</style>
     <base data-trunk-public-url>
-    <link data-trunk rel="css" href="index.css">
-    <link data-trunk rel="copy-file" href="favicon.ico">
-    <link data-trunk rel="copy-file" href="icon512_maskable.png">
-    <link data-trunk rel="copy-file" href="icon512_rounded.png">
-    <link data-trunk rel="copy-file" href="logo.svg">
+    <link data-trunk rel="css" href="assets/generated/bootstrap.css">
+    <link data-trunk rel="css" href="assets/generated/icons.css">
+    <link data-trunk rel="css" href="assets/index.css">
+    <link data-trunk rel="copy-file" href="assets/favicon.ico">
+    <link data-trunk rel="copy-file" href="assets/icon512_maskable.png">
+    <link data-trunk rel="copy-file" href="assets/icon512_rounded.png">
+    <link data-trunk rel="copy-file" href="assets/logo.svg">
   </head>
   <body class="no-transitions">
     <script>window.addEventListener('load', function() { document.body.classList.remove('no-transitions'); });</script>
     <div id=app></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script data-trunk src="assets/generated/bootstrap.js" defer></script>
     <link data-trunk rel="rust">
   </body>
 </html>

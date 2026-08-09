@@ -372,8 +372,8 @@ img {
     color: transparent;
 }
 
-.bi-tg::before {
-    content: var(--tg-img)!important;
+.bi-tg {
+    --bi: var(--tg-img);
 }
 
 .bg-color-tg {
