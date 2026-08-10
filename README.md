@@ -80,10 +80,13 @@ cargo test
 ### Vendored assets
 
 Everything Trunk serves lives in [`assets/`](assets): hand-written files at the
-top (`index.css`, `favicon.ico`, `logo.svg`, the PWA icons), machine-written ones
-in `assets/generated/`, which is gitignored as a whole.
+top (`index.css`, `favicon.ico`, `logo.svg`, the PWA icons, the `fonts/` and
+`shapes/` directories), machine-written ones in `assets/generated/`, which is
+gitignored as a whole. Nothing is loaded from a third-party origin: the Exo 2
+subsets are served from `assets/fonts/` with the `@font-face` rules inlined in
+`index.html`, and `assets/shapes/` holds the login-modal backgrounds.
 
-Bootstrap and the icons are not pulled from a CDN — they are built from
+Bootstrap and the icons are not pulled from a CDN either — they are built from
 [`src-assets/`](src-assets), which is committed. So `assets/generated/` has to be
 produced before Trunk runs: on a fresh checkout, and again after touching
 anything in `src-assets/` or bumping a version in `package.json`.

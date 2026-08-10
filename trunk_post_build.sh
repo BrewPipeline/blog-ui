@@ -12,8 +12,7 @@ json_escape() {
 NAME=$(json_escape "$TITLE")
 DESC=$(json_escape "$DESCRIPTION")
 
-THEME_COLOR=$(sed -n 's/.*<meta name="theme-color" content="\([^"]*\)".*/\1/p' "$INPUT" | head -n1)
-[ -n "$THEME_COLOR" ] || THEME_COLOR="#242424"
+THEME_COLOR=$(sed -n 's/.*name="theme-color" content="\([^"]*\)".*/\1/p' index.html | head -n1)
 
 cat > "$TRUNK_STAGING_DIR/manifest.json" <<EOF
 {
@@ -45,18 +44,14 @@ EOF
 
 BEACON='<script defer src='\''https://beacon.tikitko.dev/script.min.js'\'' data-cf-beacon='\''{"token": "2d2ff34379204b78885fab3983f265c3"}'\''></script>'
 
-STORAGE="https://storage.tikitko.dev"
-PRECONNECT="<link rel=\"preconnect\" href=\"$STORAGE\"><link rel=\"preconnect\" href=\"$STORAGE\" crossorigin=\"anonymous\"><link rel=\"preconnect\" href=\"https://beacon.tikitko.dev\">"
-FONT_CSS="<link rel=\"stylesheet\" href=\"$STORAGE/exo2/font.css\">"
+PRECONNECT="<link rel=\"preconnect\" href=\"https://beacon.tikitko.dev\">"
 
 awk -v lang="$LANG_CODE" -v tikitko="$TIKITKO" -v beacon="$BEACON" \
-    -v preconnect="$PRECONNECT" -v font_css="$FONT_CSS" '{
+    -v preconnect="$PRECONNECT" '{
     sub(/<html /, "<html lang=\"" lang "\" ")
     sub(/<meta property="?og:locale"?>/, "<meta property=\"og:locale\" content=\"" lang "\">")
     if (tikitko == "1") {
-        sub(/<link[^>]*fonts\.googleapis\.com[^>\/]*>/, preconnect)
-        sub(/<link[^>]*fonts\.googleapis\.com\/css2[^>]*>/, font_css)
-        gsub(/<link[^>]*fonts\.gstatic\.com[^>]*>/, "")
+        sub(/<\/head>/, preconnect "</head>")
         sub(/<\/body>/, beacon "</body>")
     }
     print

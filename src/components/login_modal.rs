@@ -1,6 +1,6 @@
 #[cfg(feature = "client")]
 use gloo::events::EventListener;
-#[cfg(feature = "client")]
+#[cfg(all(feature = "client", feature = "yandex"))]
 use gloo::utils::document;
 #[cfg(all(feature = "client", feature = "yandex"))]
 use gloo::utils::window;
@@ -8,8 +8,10 @@ use gloo::utils::window;
 use wasm_bindgen::JsCast;
 #[cfg(all(feature = "client", any(feature = "yandex", feature = "telegram")))]
 use web_sys::CustomEvent;
+#[cfg(all(feature = "client", feature = "yandex"))]
+use web_sys::Element;
 #[cfg(feature = "client")]
-use web_sys::{Element, HtmlElement, HtmlInputElement};
+use web_sys::{HtmlElement, HtmlInputElement};
 use yew::prelude::*;
 
 use crate::components::delayed_component::*;
@@ -23,6 +25,13 @@ use crate::utils::*;
 #[derive(PartialEq, Properties, Clone)]
 pub struct LoginModalProps {
     pub id: &'static str,
+}
+
+#[cfg(feature = "client")]
+fn modal_shape() -> usize {
+    const SHAPES: usize = 5;
+    static SHAPE: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *SHAPE.get_or_init(|| (js_sys::Math::random() * SHAPES as f64) as usize + 1)
 }
 
 #[function_component(LoginModal)]
@@ -358,32 +367,17 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
                         <div class="d-flex flex-wrap">
                             <DelayedComponent<()> component={ |_| {
                                 #[cfg(feature = "client")]
-                                {
-                                    let script: Element = document().create_element("script").unwrap();
-                                    script.set_attribute("type", "text/javascript").unwrap();
-                                    script.set_inner_html("
-                                        setTimeout(function() {
-                                            const imageUrl = \"https://api.dicebear.com/7.x/shapes/svg?seed=\" + Date.now() + \"&backgroundColor[]&shape1Color=242424&shape2Color=0dcaf0\";
-                
-                                            let img = new Image();
-                                            img.src = imageUrl;
-                    
-                                            document.getElementById(\"login-modal-image\").style.setProperty(\"--image-url\", \"url('\" + imageUrl + \"')\");
-                                        }, 0)
-                                    ");
-                                    html! {
-                                        <div
-                                            id="login-modal-image"
-                                            style="--image-url:url('');"
-                                            class="img-block bd-placeholder-img d-none d-lg-block col-lg-4"
-                                            role="img"
-                                        >
-                                            <div class="logo-image-container">
-                                                <img id="logo-image" height="38" width="149" style="pointer-events:none;" class="item mb-0" alt={ crate::TITLE } src="logo.svg"/>
-                                            </div>
+                                html! {
+                                    <div
+                                        id="login-modal-image"
+                                        style={ format!("--image-url:url('shapes/{}.svg');", modal_shape()) }
+                                        class="img-block bd-placeholder-img d-none d-lg-block col-lg-4"
+                                        role="img"
+                                    >
+                                        <div class="logo-image-container">
+                                            <img id="logo-image" height="38" width="149" style="pointer-events:none;" class="item mb-0" alt={ crate::TITLE } src="logo.svg"/>
                                         </div>
-                                        { Html::VRef(script.into()) }
-                                    }
+                                    </div>
                                 }
                                 #[cfg(not(feature = "client"))]
                                 unreachable!()
