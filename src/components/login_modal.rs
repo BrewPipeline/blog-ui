@@ -28,10 +28,20 @@ pub struct LoginModalProps {
 }
 
 #[cfg(feature = "client")]
-fn modal_shape() -> usize {
+fn modal_shape_src() -> String {
     const SHAPES: usize = 5;
-    static SHAPE: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-    *SHAPE.get_or_init(|| (js_sys::Math::random() * SHAPES as f64) as usize + 1)
+    static SRC: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    SRC.get_or_init(|| {
+        let src = format!(
+            "shapes/{}.svg",
+            (js_sys::Math::random() * SHAPES as f64) as usize + 1
+        );
+        if let Ok(image) = web_sys::HtmlImageElement::new() {
+            image.set_src(&src);
+        }
+        src
+    })
+    .clone()
 }
 
 #[function_component(LoginModal)]
@@ -370,7 +380,7 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
                                 html! {
                                     <div
                                         id="login-modal-image"
-                                        style={ format!("--image-url:url('shapes/{}.svg');", modal_shape()) }
+                                        style={ format!("--image-url:url('{}');", modal_shape_src()) }
                                         class="img-block bd-placeholder-img d-none d-lg-block col-lg-4"
                                         role="img"
                                     >
