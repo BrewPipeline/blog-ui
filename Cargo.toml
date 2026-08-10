@@ -10,7 +10,7 @@ tag = "1.7.0"
 log = "0.4"
 async-trait = "0.1"
 
-chrono = { version = "0.4", features = ["unstable-locales"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "wasmbind"] }
 
 yew = "0.23"
 yew-router = "0.20"
@@ -70,4 +70,10 @@ opt-level = 'z'
 # optimization for size
 # opt-level = 's'
 # link time optimization using using whole-program analysis
+lto = true
+
+[profile.release-wasm]
+inherits = "release"
+opt-level = 'z'
+codegen-units = 1
 lto = true
