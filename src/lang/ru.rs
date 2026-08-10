@@ -1,7 +1,18 @@
-use chrono::Locale;
-
 pub const LANG_CODE: &str = "ru";
-pub const DATE_LOCALE: Locale = Locale::ru_RU;
+pub const DATE_MONTHS: [&str; 12] = [
+    "января",
+    "февраля",
+    "марта",
+    "апреля",
+    "мая",
+    "июня",
+    "июля",
+    "августа",
+    "сентября",
+    "октября",
+    "ноября",
+    "декабря",
+];
 
 // Common
 pub const COMMON_PAGE_NOT_FOUND_TITLE: &str = "Cтраница не найдена";

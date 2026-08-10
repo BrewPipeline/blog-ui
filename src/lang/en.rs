@@ -1,7 +1,18 @@
-use chrono::Locale;
-
 pub const LANG_CODE: &str = "en";
-pub const DATE_LOCALE: Locale = Locale::en_US;
+pub const DATE_MONTHS: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
 
 // Common
 pub const COMMON_PAGE_NOT_FOUND_TITLE: &str = "Page not found";

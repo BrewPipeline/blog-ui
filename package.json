@@ -1,0 +1,17 @@
+{
+  "name": "blog-ui-assets",
+  "private": true,
+  "description": "Custom Bootstrap build: only the components blog-ui actually uses.",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js && npm run build:icons",
+    "build:icons": "node src-assets/icons.mjs",
+    "build:css": "sass --no-source-map --quiet-deps --style=compressed --load-path=node_modules src-assets/bootstrap.scss assets/generated/bootstrap.css",
+    "build:js": "esbuild src-assets/bootstrap.entry.js --bundle --minify --format=iife --target=es2019 --outfile=assets/generated/bootstrap.js"
+  },
+  "devDependencies": {
+    "bootstrap": "5.3.8",
+    "bootstrap-icons": "1.13.1",
+    "esbuild": "0.25.12",
+    "sass": "1.89.2"
+  }
+}

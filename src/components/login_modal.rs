@@ -1,6 +1,6 @@
 #[cfg(feature = "client")]
 use gloo::events::EventListener;
-#[cfg(feature = "client")]
+#[cfg(all(feature = "client", feature = "yandex"))]
 use gloo::utils::document;
 #[cfg(all(feature = "client", feature = "yandex"))]
 use gloo::utils::window;
@@ -8,8 +8,10 @@ use gloo::utils::window;
 use wasm_bindgen::JsCast;
 #[cfg(all(feature = "client", any(feature = "yandex", feature = "telegram")))]
 use web_sys::CustomEvent;
+#[cfg(all(feature = "client", feature = "yandex"))]
+use web_sys::Element;
 #[cfg(feature = "client")]
-use web_sys::{Element, HtmlElement, HtmlInputElement};
+use web_sys::{HtmlElement, HtmlInputElement};
 use yew::prelude::*;
 
 use crate::components::delayed_component::*;
@@ -25,6 +27,23 @@ pub struct LoginModalProps {
     pub id: &'static str,
 }
 
+#[cfg(feature = "client")]
+fn modal_shape_src() -> String {
+    const SHAPES: usize = 5;
+    static SRC: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    SRC.get_or_init(|| {
+        let src = format!(
+            "shapes/{}.svg",
+            (js_sys::Math::random() * SHAPES as f64) as usize + 1
+        );
+        if let Ok(image) = web_sys::HtmlImageElement::new() {
+            image.set_src(&src);
+        }
+        src
+    })
+    .clone()
+}
+
 #[function_component(LoginModal)]
 pub fn login_modal(props: &LoginModalProps) -> Html {
     let LoginModalProps { id } = props.clone();
@@ -32,6 +51,9 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
     let logged_user_context = use_context::<LoggedUserContext>().unwrap();
 
     let close_node_ref = use_node_ref();
+
+    #[cfg(feature = "telegram")]
+    let telegram_active = use_state_eq(|| false);
 
     #[cfg(feature = "client")]
     {
@@ -227,9 +249,13 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
     {
         let logged_user_context = logged_user_context.clone();
         let modal_node_ref = modal_node_ref.clone();
+        let telegram_active = telegram_active.clone();
         use_effect_with((), move |_| {
             let modal_element = modal_node_ref.cast::<HtmlElement>().unwrap();
 
+            let show_listener = EventListener::new(&modal_element, "show.bs.modal", move |_| {
+                telegram_active.set(true);
+            });
             let data_listener = {
                 let logged_user_context = logged_user_context.clone();
                 EventListener::new(&modal_element, "telegram.auth.data", move |e| {
@@ -250,7 +276,10 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
                     }
                 })
             };
-            move || drop(data_listener)
+            move || {
+                drop(show_listener);
+                drop(data_listener);
+            }
         });
     }
 
@@ -311,10 +340,13 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
     let telegram_html = html! {
         <div class="telegramAuth mb-4">
             <div class="telegramAuthContainer">
-                <TelegramButton onauth={ format!(
-                    "document.getElementById('{modal_id}').dispatchEvent(new CustomEvent('telegram.auth.data', {{detail: JSON.stringify(user)}}))",
-                    modal_id = id
-                ) } />
+                <TelegramButton
+                    active={ *telegram_active }
+                    onauth={ format!(
+                        "document.getElementById('{modal_id}').dispatchEvent(new CustomEvent('telegram.auth.data', {{detail: JSON.stringify(user)}}))",
+                        modal_id = id
+                    ) }
+                />
             </div>
         </div>
     };
@@ -345,32 +377,17 @@ pub fn login_modal(props: &LoginModalProps) -> Html {
                         <div class="d-flex flex-wrap">
                             <DelayedComponent<()> component={ |_| {
                                 #[cfg(feature = "client")]
-                                {
-                                    let script: Element = document().create_element("script").unwrap();
-                                    script.set_attribute("type", "text/javascript").unwrap();
-                                    script.set_inner_html("
-                                        setTimeout(function() {
-                                            const imageUrl = \"https://api.dicebear.com/7.x/shapes/svg?seed=\" + Date.now() + \"&backgroundColor[]&shape1Color=242424&shape2Color=0dcaf0\";
-                
-                                            let img = new Image();
-                                            img.src = imageUrl;
-                    
-                                            document.getElementById(\"login-modal-image\").style.setProperty(\"--image-url\", \"url('\" + imageUrl + \"')\");
-                                        }, 0)
-                                    ");
-                                    html! {
-                                        <div
-                                            id="login-modal-image"
-                                            style="--image-url:url('');"
-                                            class="img-block bd-placeholder-img d-none d-lg-block col-lg-4"
-                                            role="img"
-                                        >
-                                            <div class="logo-image-container">
-                                                <img id="logo-image" height="38" width="149" style="pointer-events:none;" class="item mb-0" alt={ crate::TITLE } src="logo.svg"/>
-                                            </div>
+                                html! {
+                                    <div
+                                        id="login-modal-image"
+                                        style={ format!("--image-url:url('{}');", modal_shape_src()) }
+                                        class="img-block bd-placeholder-img d-none d-lg-block col-lg-4"
+                                        role="img"
+                                    >
+                                        <div class="logo-image-container">
+                                            <img id="logo-image" height="38" width="149" style="pointer-events:none;" class="item mb-0" alt={ crate::TITLE } src="logo.svg"/>
                                         </div>
-                                        { Html::VRef(script.into()) }
-                                    }
+                                    </div>
                                 }
                                 #[cfg(not(feature = "client"))]
                                 unreachable!()
