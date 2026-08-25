@@ -330,6 +330,10 @@ object, iframe {
     padding: 0px;
 }
 
+.diskroom-button {
+    overflow: hidden;
+}
+
 .telegram-button .inner,
 .diskroom-button .inner {
     border-radius: 5px;
@@ -352,10 +356,25 @@ object, iframe {
 }
 
 .diskroom-button .inner {
-    background-size: 115px;
-    background-position-x: calc(100% + 20px);
-    background-position-y: 14px;
-    background-image: var(--disk-img);
+    position: relative;
+    background-image: none;
+}
+
+.diskroom-button .inner::after {
+    position: absolute;
+    bottom: -45px;
+    right: -5px;
+    width: 120px;
+    height: 120px;
+    background: var(--disk-img) center / contain no-repeat;
+    content: "";
+    pointer-events: none;
+    transform: rotate(-8deg);
+}
+
+.diskroom-button .inner p {
+    position: relative;
+    z-index: 1;
 }
 
 article .article-img {
@@ -491,4 +510,3 @@ img {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
-
