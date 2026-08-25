@@ -29,6 +29,7 @@ pub const NAV_NEW_POST: &str = "New post";
 pub const NAV_UNPUBLISHED: &str = "Unpublished";
 pub const NAV_HIDDEN: &str = "Hidden";
 pub const NAV_GO_TO_CHANNEL: &str = "Go to channel";
+pub const NAV_GO_TO_APP: &str = "Go to site";
 
 // Footer
 pub const FOOTER_MENU: &str = "Menu";

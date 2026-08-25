@@ -29,6 +29,7 @@ pub const NAV_NEW_POST: &str = "Новая публикация";
 pub const NAV_UNPUBLISHED: &str = "Неопубликованное";
 pub const NAV_HIDDEN: &str = "Скрытое";
 pub const NAV_GO_TO_CHANNEL: &str = "Перейти в канал";
+pub const NAV_GO_TO_APP: &str = "Перейти на сайт";
 
 // Footer
 pub const FOOTER_MENU: &str = "Меню";

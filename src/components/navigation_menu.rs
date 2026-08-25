@@ -31,8 +31,25 @@ pub fn navigation_menu() -> Html {
             </div>
         </a>
     };
+    #[cfg(feature = "tikitko")]
+    let diskroom_button = html! {
+        <a
+            class="btn btn-light diskroom-button"
+            href="https://diskroom.app/"
+        >
+            <div class="btn inner">
+                <p>
+                    <span>{ lang::NAV_GO_TO_APP }</span>
+                    <br/>
+                    <span>{ "Diskroom" }</span>
+                </p>
+            </div>
+        </a>
+    };
     #[cfg(not(feature = "tikitko"))]
     let channel_button = Html::default();
+    #[cfg(not(feature = "tikitko"))]
+    let diskroom_button = Html::default();
 
     html! {
         <Link<Route>
@@ -98,5 +115,6 @@ pub fn navigation_menu() -> Html {
             </Link<Route>>
         }
         { channel_button }
+        { diskroom_button }
     }
 }
